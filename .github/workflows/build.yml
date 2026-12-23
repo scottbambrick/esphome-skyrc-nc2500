@@ -7,6 +7,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 3"  # weekly, to catch ESPHome releases
 
 permissions:
   contents: read
@@ -39,13 +41,19 @@ jobs:
 
   compile:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        esphome:
+          - "esphome==2026.10.1"  # known good
+          - "esphome"  # the newest release
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Install ESPHome
-        run: pip install "esphome==2026.10.1"
+        run: pip install "${{ matrix.esphome }}"
       - name: Point the example at this checkout and add dummy secrets
         run: |
           sed 's#- source: github://scottbambrick/esphome-skyrc-nc2500#- source: { type: local, path: components }#' \
