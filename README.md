@@ -9,6 +9,9 @@ start it from Home Assistant.
 The NC2500 is not BLE, so Home Assistant's Bluetooth integration and ESPHome Bluetooth proxies cannot see it,
 and the current "SkyRC" phone app doesn't support it (the old *SkyRC Smart Charger* app does).
 
+**Happy to open the charger?** [esphome-skyrc-nc2500-wired](https://github.com/scottbambrick/esphome-skyrc-nc2500-wired)
+puts a small ESP32 *inside* it, wired to its processor instead of using Bluetooth. It has a build guide with photos.
+
 ## Requirements
 - An **original ESP32** (classic Bluetooth). S2/S3/C3/C6 cannot do this.
 - ESPHome 2026.9 or newer with the ESP-IDF framework. Don't enable `esp32_ble` / `bluetooth_proxy` on the node.
